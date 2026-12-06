@@ -12,7 +12,7 @@ func physics_update(delta: float) -> void:
 	player.velocity.y += player.glide_gravity * delta
 	player.move_and_slide()
 
-	if Input.is_action_just_pressed("move_up"):
+	if Input.is_action_just_pressed("jump"):
 		finished.emit(JUMPING)
 	elif (
 		player.get_slide_collision_count() > 0 or
