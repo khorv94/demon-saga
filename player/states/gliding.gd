@@ -23,4 +23,4 @@ func physics_update(delta: float) -> void:
 		if input_direction_x != 0.0:
 			finished.emit(RUNNING)
 		else:
-			finished.emit(IDLE)
+			finished.emit(STANDING)

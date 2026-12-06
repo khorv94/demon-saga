@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dnjqwj4xg1lxj" path="res://player/player.gd" id="1_twjms"]
 [ext_resource type="Texture2D" uid="uid://cga60v1i3bbt8" path="res://common/player.png" id="2_iwjif"]
 [ext_resource type="Script" uid="uid://bfcj1td33bi8" path="res://player/state_machine.gd" id="3_607jj"]
-[ext_resource type="Script" uid="uid://cp8wpjje0ngvo" path="res://player/states/idle.gd" id="4_b2jo5"]
+[ext_resource type="Script" uid="uid://jkx3vxio06vs" path="res://player/states/standing.gd" id="4_hg6s5"]
 [ext_resource type="Script" uid="uid://nd2by40308sg" path="res://player/states/running.gd" id="5_rnjg4"]
 [ext_resource type="Script" uid="uid://b3g3b2tyrqjw8" path="res://player/states/jumping.gd" id="6_teuq4"]
 [ext_resource type="Script" uid="uid://5khq852e2j55" path="res://player/states/falling.gd" id="7_heycx"]
@@ -26,10 +26,9 @@ shape = SubResource("1")
 
 [node name="StateMachine" type="Node" parent="." unique_id=896890804]
 script = ExtResource("3_607jj")
-initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=456573428]
-script = ExtResource("4_b2jo5")
+[node name="Standing" type="Node" parent="StateMachine" unique_id=456573428]
+script = ExtResource("4_hg6s5")
 
 [node name="Running" type="Node" parent="StateMachine" unique_id=1358782615]
 script = ExtResource("5_rnjg4")
@@ -50,3 +49,8 @@ offset_right = 39.0
 offset_bottom = -103.0
 theme_override_fonts/font = ExtResource("9_61d06")
 text = "State"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=496326957]
+position = Vector2(0, -181.195)
+drag_vertical_enabled = true
+drag_top_margin = 0.6
