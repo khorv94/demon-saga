@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://c8yssrs2pdc7b"]
 
 [ext_resource type="Script" uid="uid://dnjqwj4xg1lxj" path="res://player/player.gd" id="1_twjms"]
-[ext_resource type="Texture2D" uid="uid://cga60v1i3bbt8" path="res://common/player.png" id="2_iwjif"]
+[ext_resource type="Texture2D" uid="uid://cga60v1i3bbt8" path="res://assets/characters/player/player.png" id="2_iwjif"]
 [ext_resource type="Script" uid="uid://bfcj1td33bi8" path="res://player/state_machine.gd" id="3_607jj"]
 [ext_resource type="Script" uid="uid://jkx3vxio06vs" path="res://player/states/standing.gd" id="4_hg6s5"]
 [ext_resource type="Script" uid="uid://nd2by40308sg" path="res://player/states/running.gd" id="5_rnjg4"]
 [ext_resource type="Script" uid="uid://b3g3b2tyrqjw8" path="res://player/states/jumping.gd" id="6_teuq4"]
 [ext_resource type="Script" uid="uid://5khq852e2j55" path="res://player/states/falling.gd" id="7_heycx"]
 [ext_resource type="Script" uid="uid://3q8o5uwgt48x" path="res://player/states/gliding.gd" id="8_72m7p"]
-[ext_resource type="FontFile" path="res://common/monserrate_bold.tres" id="9_61d06"]
+[ext_resource type="FontFile" path="res://assets/fonts/monserrate_bold.tres" id="9_hg6s5"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(80, 80)
@@ -47,7 +47,7 @@ offset_left = -39.0
 offset_top = -131.0
 offset_right = 39.0
 offset_bottom = -103.0
-theme_override_fonts/font = ExtResource("9_61d06")
+theme_override_fonts/font = ExtResource("9_hg6s5")
 text = "State"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=496326957]

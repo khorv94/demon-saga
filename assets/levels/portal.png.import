@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cga60v1i3bbt8"
-path="res://.godot/imported/player.png-ab3214657738d6d4a00219ed1a8c5838.ctex"
+uid="uid://0ko8e63ubs5x"
+path="res://.godot/imported/portal.png-2ea8c2087eb65ba1a6db132eea50c30e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://common/player.png"
-dest_files=["res://.godot/imported/player.png-ab3214657738d6d4a00219ed1a8c5838.ctex"]
+source_file="res://assets/levels/portal.png"
+dest_files=["res://.godot/imported/portal.png-2ea8c2087eb65ba1a6db132eea50c30e.ctex"]
 
 [params]
 

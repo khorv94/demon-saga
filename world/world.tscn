@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://li4eyfuthfmx"]
 
-[ext_resource type="Texture2D" uid="uid://dyxjbritca5k7" path="res://common/debug_tiles.png" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://dyxjbritca5k7" path="res://assets/levels/tiles.png" id="1_f3sb7"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_e2o6t"]
 tile_data = PackedInt32Array(0, 0, 10, 65536, 196608, 3, 131072, 196608, 3, 196608, 196608, 3, 65537, 0, 10, 131073, 196608, 3, 196609, 196608, 3, 131074, 0, 10, 196610, 196608, 3, 196611, 0, 10)

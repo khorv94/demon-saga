@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyxjbritca5k7"
-path="res://.godot/imported/debug_tiles.png-1a6f5f21164a57234413abde1363dacb.ctex"
+uid="uid://btxu8k4h6stkh"
+path="res://.godot/imported/npc.png-092eab0789c5fc38186782a4e8356e92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://common/debug_tiles.png"
-dest_files=["res://.godot/imported/debug_tiles.png-1a6f5f21164a57234413abde1363dacb.ctex"]
+source_file="res://assets/characters/npc/npc.png"
+dest_files=["res://.godot/imported/npc.png-092eab0789c5fc38186782a4e8356e92.ctex"]
 
 [params]
 
