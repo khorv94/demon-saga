@@ -8,13 +8,17 @@
 
 config_version=5
 
+[accessibility]
+
+general/name="Godot Design Pattern demos"
+
 [animation]
 
 compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Godot Design Pattern demos"
+config/name="Demon Saga"
 run/main_scene="uid://dsuc1wfiksnmn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.png"

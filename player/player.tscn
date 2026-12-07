@@ -13,7 +13,7 @@
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(80, 80)
 
-[node name="PlayerMultipleScripts" type="CharacterBody2D" unique_id=795329411]
+[node name="Player" type="CharacterBody2D" unique_id=795329411]
 script = ExtResource("1_twjms")
 
 [node name="player" type="Sprite2D" parent="." unique_id=805978408]
