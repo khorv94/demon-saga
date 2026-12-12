@@ -4,12 +4,14 @@ class_name PlayerState extends State
 
 const STANDING = "Standing"
 const RUNNING = "Running"
+const CROUCHING = "Crouching"
 const JUMPING = "Jumping"
 const FALLING = "Falling"
 const CLIMBING = "Climbing"
 const GLIDING = "Gliding"
 
 var player: Player
+
 
 
 func _ready() -> void:

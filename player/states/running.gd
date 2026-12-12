@@ -2,6 +2,9 @@ extends PlayerState
 
 
 func physics_update(delta: float) -> void:
+	player.hurtbox.disabled = false
+	player.hurtbox_crouch.disabled = true
+	player._animated_sprite.play("stand")
 	var input_direction_x := Input.get_axis("move_left", "move_right")
 	player.velocity.x = player.speed * input_direction_x
 	player.velocity.y += player.gravity * delta

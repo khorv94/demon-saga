@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dnjqwj4xg1lxj" path="res://player/player.gd" id="1_twjms"]
 [ext_resource type="Texture2D" uid="uid://cga60v1i3bbt8" path="res://assets/characters/player/player.png" id="2_iwjif"]
 [ext_resource type="Script" uid="uid://bfcj1td33bi8" path="res://player/state_machine.gd" id="3_607jj"]
+[ext_resource type="Texture2D" uid="uid://ccg2p1or2c7x6" path="res://assets/characters/player/player_crouched.png" id="3_ebec5"]
 [ext_resource type="Script" uid="uid://jkx3vxio06vs" path="res://player/states/standing.gd" id="4_hg6s5"]
 [ext_resource type="Script" uid="uid://nd2by40308sg" path="res://player/states/running.gd" id="5_rnjg4"]
 [ext_resource type="Script" uid="uid://b3g3b2tyrqjw8" path="res://player/states/jumping.gd" id="6_teuq4"]
@@ -10,20 +11,50 @@
 [ext_resource type="Script" uid="uid://3q8o5uwgt48x" path="res://player/states/gliding.gd" id="8_72m7p"]
 [ext_resource type="Script" uid="uid://bmd6mph7vs6en" path="res://player/states/climbing.gd" id="9_8t03j"]
 [ext_resource type="FontFile" path="res://assets/fonts/monserrate_bold.tres" id="9_hg6s5"]
+[ext_resource type="Script" uid="uid://m3auw6p2a4m5" path="res://player/states/crouching.gd" id="10_2ieo8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tnuju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ebec5")
+}],
+"loop": 1,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iwjif")
+}],
+"loop": 1,
+"name": &"stand",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(80, 80)
+size = Vector2(102, 97)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnuju"]
+size = Vector2(96, 60)
 
 [node name="Player" type="CharacterBody2D" unique_id=795329411]
 script = ExtResource("1_twjms")
 
-[node name="player" type="Sprite2D" parent="." unique_id=805978408]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1330074624]
 position = Vector2(0, -48)
-texture = ExtResource("2_iwjif")
+sprite_frames = SubResource("SpriteFrames_tnuju")
+animation = &"stand"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1024435620]
-position = Vector2(0, -40)
+[node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=1024435620]
+position = Vector2(0, -49.5)
 shape = SubResource("1")
+debug_color = Color(0, 0.33115947, 0.54889756, 0.41960785)
+
+[node name="HurtboxCrouch" type="CollisionShape2D" parent="." unique_id=1726786749]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_tnuju")
+debug_color = Color(2.117753e-06, 0.82507765, 0.8463733, 0.41960785)
 
 [node name="StateMachine" type="Node" parent="." unique_id=896890804]
 script = ExtResource("3_607jj")
@@ -45,6 +76,9 @@ script = ExtResource("8_72m7p")
 
 [node name="Climbing" type="Node" parent="StateMachine" unique_id=335421259]
 script = ExtResource("9_8t03j")
+
+[node name="Crouching" type="Node" parent="StateMachine" unique_id=1918855750]
+script = ExtResource("10_2ieo8")
 
 [node name="Label" type="Label" parent="." unique_id=457101665]
 offset_left = -39.0

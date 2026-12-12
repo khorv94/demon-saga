@@ -18,5 +18,19 @@ class_name Player extends CharacterBody2D
 @onready var label := $Label
 
 
+
+
+@onready var _animated_sprite = $AnimatedSprite2D
+@onready var hurtbox = $Hurtbox
+@onready var hurtbox_crouch = $HurtboxCrouch
+
+
+
+
+
+
 func _process(_delta: float) -> void:
 	label.text = fsm.state.name
+
+	
+	
