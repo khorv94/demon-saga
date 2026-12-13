@@ -6,6 +6,8 @@ signal off_climb()
 
 ## Horizontal speed in pixels per second.
 @export var speed := 250.0
+@export var climb_speed := 100.0
+
 ## Vertical acceleration in pixel per second squared.
 @export var gravity := 4000.0
 ## Vertical speed applied when jumping.

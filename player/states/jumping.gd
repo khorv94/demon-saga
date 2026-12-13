@@ -20,5 +20,7 @@ func physics_update(delta: float) -> void:
 
 	if Input.is_action_just_pressed("glide"):
 		finished.emit(GLIDING)
+	elif Input.is_action_just_pressed("move_up") and player.can_climb == 1:
+		finished.emit(CLIMBING)
 	elif player.velocity.y >= 0:
 		finished.emit(FALLING)
