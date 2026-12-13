@@ -39,6 +39,8 @@ size = Vector2(102, 97)
 size = Vector2(96, 60)
 
 [node name="Player" type="CharacterBody2D" unique_id=795329411]
+collision_layer = 2
+collision_mask = 29
 script = ExtResource("1_twjms")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1330074624]
@@ -80,7 +82,7 @@ script = ExtResource("9_8t03j")
 [node name="Crouching" type="Node" parent="StateMachine" unique_id=1918855750]
 script = ExtResource("10_2ieo8")
 
-[node name="Label" type="Label" parent="." unique_id=457101665]
+[node name="StateLabel" type="Label" parent="." unique_id=457101665]
 offset_left = -39.0
 offset_top = -131.0
 offset_right = 39.0
@@ -92,3 +94,10 @@ text = "State"
 position = Vector2(0, -181.195)
 drag_vertical_enabled = true
 drag_top_margin = 0.6
+
+[node name="ClimbLabel" type="Label" parent="." unique_id=210417622]
+offset_left = -38.0
+offset_top = -159.0
+offset_right = 2.0
+offset_bottom = -136.0
+text = "test"
