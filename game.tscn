@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://li4eyfuthfmx" path="res://world/world.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://c8yssrs2pdc7b" path="res://player/player.tscn" id="2_m3le2"]
+[ext_resource type="PackedScene" uid="uid://bel5rpa8fgprf" path="res://enemies/enemy.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=1021928502]
 
@@ -9,3 +10,6 @@
 
 [node name="Player" parent="World" unique_id=449732660 instance=ExtResource("2_m3le2")]
 position = Vector2(-189, 856)
+
+[node name="Enemy" parent="World" unique_id=492021586 instance=ExtResource("3_feb5d")]
+position = Vector2(1087, 1022)

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bel5rpa8fgprf"]
+
+[ext_resource type="Script" uid="uid://brhhapnyb3tog" path="res://enemies/enemy.gd" id="1_7frlh"]
+[ext_resource type="Texture2D" uid="uid://dyqg8w4me1jtv" path="res://assets/characters/enemy/enemy.png" id="1_fw1ev"]
+[ext_resource type="Texture2D" uid="uid://cpw6b7ghrktlg" path="res://assets/characters/enemy/enemy_dead.png" id="2_4w5fm"]
+[ext_resource type="Texture2D" uid="uid://dk8vroeetdkaa" path="res://assets/characters/enemy/enemy_spawn.png" id="4_uba7a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vbro3"]
+size = Vector2(94, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dk2mj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4w5fm")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fw1ev")
+}],
+"loop": 1,
+"name": &"roam",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_uba7a")
+}],
+"loop": 1,
+"name": &"spawn",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=492021586]
+collision_layer = 4
+collision_mask = 33
+platform_floor_layers = 4294967041
+platform_wall_layers = 32
+script = ExtResource("1_7frlh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=439409786]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_vbro3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=262950332]
+sprite_frames = SubResource("SpriteFrames_dk2mj")
+animation = &"spawn"
+
+[node name="FloorDetectorLeft" type="RayCast2D" parent="." unique_id=1271083680]
+position = Vector2(-47, 1)
+
+[node name="FloorDetectorRight" type="RayCast2D" parent="." unique_id=1731150974]
+position = Vector2(48, 1)
+
+[node name="StateLabel" type="Label" parent="." unique_id=458755961]
+offset_left = -46.0
+offset_top = -75.0
+offset_right = 50.0
+offset_bottom = -52.0
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1813299415]
+wait_time = 2.141
+autostart = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
