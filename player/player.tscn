@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bmd6mph7vs6en" path="res://player/states/climbing.gd" id="9_8t03j"]
 [ext_resource type="FontFile" path="res://assets/fonts/monserrate_bold.tres" id="9_hg6s5"]
 [ext_resource type="Script" uid="uid://m3auw6p2a4m5" path="res://player/states/crouching.gd" id="10_2ieo8"]
+[ext_resource type="Script" uid="uid://bor4wy128573d" path="res://player/states/attacking.gd" id="12_yllr7"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tnuju"]
 animations = [{
@@ -38,6 +39,9 @@ size = Vector2(102, 97)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tnuju"]
 size = Vector2(96, 60)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dk2mj"]
+size = Vector2(109, 95.5)
+
 [node name="Player" type="CharacterBody2D" unique_id=795329411]
 collision_layer = 2
 collision_mask = 29
@@ -57,6 +61,26 @@ debug_color = Color(0, 0.33115947, 0.54889756, 0.41960785)
 position = Vector2(0, -30)
 shape = SubResource("RectangleShape2D_tnuju")
 debug_color = Color(2.117753e-06, 0.82507765, 0.8463733, 0.41960785)
+
+[node name="Attack" type="Area2D" parent="." unique_id=573837129]
+
+[node name="Startup" type="Timer" parent="Attack" unique_id=922475769]
+process_callback = 0
+wait_time = 0.5
+
+[node name="Active" type="Timer" parent="Attack" unique_id=2078215024]
+process_callback = 0
+
+[node name="Recovery" type="Timer" parent="Attack" unique_id=1288743222]
+process_callback = 0
+wait_time = 0.5
+
+[node name="Hitbox" type="CollisionShape2D" parent="Attack" unique_id=1032633127]
+position = Vector2(115.5, -48.75)
+shape = SubResource("RectangleShape2D_dk2mj")
+
+[node name="Timer" type="Timer" parent="Attack" unique_id=687992688]
+wait_time = 1.9579999999999995
 
 [node name="StateMachine" type="Node" parent="." unique_id=896890804]
 script = ExtResource("3_607jj")
@@ -82,6 +106,9 @@ script = ExtResource("9_8t03j")
 [node name="Crouching" type="Node" parent="StateMachine" unique_id=1918855750]
 script = ExtResource("10_2ieo8")
 
+[node name="Attacking" type="Node" parent="StateMachine" unique_id=655105701]
+script = ExtResource("12_yllr7")
+
 [node name="StateLabel" type="Label" parent="." unique_id=457101665]
 offset_left = -39.0
 offset_top = -131.0
@@ -101,3 +128,14 @@ offset_top = -159.0
 offset_right = 2.0
 offset_bottom = -136.0
 text = "test"
+
+[node name="AttackLabel" type="Label" parent="." unique_id=405583443]
+offset_left = -37.0
+offset_top = -187.0
+offset_right = 3.0
+offset_bottom = -164.0
+
+[connection signal="timeout" from="Attack/Startup" to="." method="_on_startup_timeout"]
+[connection signal="timeout" from="Attack/Active" to="." method="_on_active_timeout"]
+[connection signal="timeout" from="Attack/Recovery" to="." method="_on_recovery_timeout"]
+[connection signal="timeout" from="Attack/Timer" to="." method="_on_timer_timeout"]

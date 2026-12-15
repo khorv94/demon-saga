@@ -34,6 +34,16 @@ signal off_climb()
 @export var can_climb = 0
 @export var can_climb_string = str(can_climb)
 
+@onready var attack = $Attack
+@onready var attack_timer = $Attack/Timer
+@onready var attack_startup = $Attack/Startup
+@onready var attack_active = $Attack/Active
+@onready var attack_recovery = $Attack/Recovery
+@onready var hitbox = $Attack/Hitbox
+@onready var attack_label := $AttackLabel
+@onready var is_attacking = 0
+@onready var can_attack = 1
+
 
 func _ready ():
 	on_climb.connect(_on_climb)
@@ -44,6 +54,14 @@ func _process(_delta: float) -> void:
 	label.text = fsm.state.name
 	can_climb_string = str(can_climb)
 	climb_label.text = "Climb:" + can_climb_string
+	attack_label.text = str(is_attacking) + " " + str(ceil(attack_timer.time_left))
+	
+	
+		
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("primary_att") and can_attack == 1:
+		_start_attack()
+	
 	
 	
 
@@ -54,3 +72,16 @@ func _on_climb() -> void:
 func _off_climb() -> void:
 	can_climb = 0
 	
+
+
+func _start_attack() -> void:
+	is_attacking = 1
+	can_attack = 0
+	attack_timer.start()
+	attack.monitoring = true
+
+func _on_timer_timeout() -> void:
+	is_attacking = 0
+	can_attack = 1
+	attack_timer.stop()
+	attack.monitoring = false
