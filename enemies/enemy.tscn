@@ -35,6 +35,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnuju"]
+size = Vector2(592, 179)
+
 [node name="Enemy" type="CharacterBody2D" unique_id=492021586]
 collision_layer = 4
 collision_mask = 33
@@ -64,6 +67,22 @@ offset_bottom = -52.0
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1813299415]
 wait_time = 2.141
+one_shot = true
 autostart = true
 
+[node name="AggroDetector" type="Area2D" parent="." unique_id=1065260005]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroDetector" unique_id=2104083703]
+position = Vector2(1, -38)
+shape = SubResource("RectangleShape2D_tnuju")
+
+[node name="AggroReset" type="Timer" parent="." unique_id=1384857435]
+wait_time = 0.699
+one_shot = true
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="body_entered" from="AggroDetector" to="." method="_on_aggro_detector_body_entered"]
+[connection signal="body_exited" from="AggroDetector" to="." method="_on_aggro_detector_body_exited"]
+[connection signal="timeout" from="AggroReset" to="." method="_on_aggro_reset_timeout"]
