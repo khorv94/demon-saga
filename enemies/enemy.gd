@@ -20,10 +20,8 @@ var _state := State.SPAWNING
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var state_label = $StateLabel
 @onready var spawn_timer = $SpawnTimer
-@onready var target_pos := Vector2.ZERO
-@onready var enemy_pos := get_global_position()
 @onready var aggro_reset = $AggroReset
-@export var gravity := 4000.0
+
 var player = null
 
 
@@ -76,6 +74,7 @@ func _on_spawn_timer_timeout() -> void:
 func _on_aggro_detector_body_entered(body: Node2D) -> void:
 	_state = State.AGGRO
 	player = body
+	aggro_reset.stop()
 
 	
 	
