@@ -3,6 +3,7 @@ class_name Player extends CharacterBody2D
 
 signal on_climb()
 signal off_climb()
+signal attacking()
 
 ## Horizontal speed in pixels per second.
 @export var speed := 250.0
@@ -44,14 +45,27 @@ signal off_climb()
 @onready var is_attacking = 0
 @onready var can_attack = 1
 
+@onready var health_label = $HealthLabel
+
+# Stats
+@onready var health := 100
+@onready var attack_power := 10
+@onready var crical_chance := .02
+
+@onready var enemy = null
+
+@onready var _combat = get_node("/root/CombatSystem")
+
 
 func _ready ():
 	on_climb.connect(_on_climb)
 	off_climb.connect(_off_climb)
+	attacking.connect(_combat.get_combat_actors)
 
 
 func _process(_delta: float) -> void:
 	label.text = fsm.state.name
+	health_label.text = str(health)
 	can_climb_string = str(can_climb)
 	climb_label.text = "Climb:" + can_climb_string
 	attack_label.text = str(is_attacking) + " " + str(ceil(attack_timer.time_left))
@@ -85,3 +99,10 @@ func _on_timer_timeout() -> void:
 	can_attack = 1
 	attack_timer.stop()
 	attack.monitoring = false
+	
+	
+
+
+func _on_attack_body_entered(body: Node2D) -> void:
+	enemy = body
+	attacking.emit(self, enemy)

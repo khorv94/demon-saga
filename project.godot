@@ -23,6 +23,10 @@ run/main_scene="uid://dsuc1wfiksnmn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.png"
 
+[autoload]
+
+CombatSystem="*uid://diuypbh8i6ni2"
+
 [display]
 
 window/size/viewport_width=1920
