@@ -35,7 +35,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnuju"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mad0u"]
 size = Vector2(592, 179)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dk2mj"]
@@ -79,7 +79,7 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AggroDetector" unique_id=2104083703]
 position = Vector2(1, -38)
-shape = SubResource("RectangleShape2D_tnuju")
+shape = SubResource("RectangleShape2D_mad0u")
 
 [node name="AggroReset" type="Timer" parent="." unique_id=1384857435]
 wait_time = 0.699
@@ -103,6 +103,10 @@ offset_bottom = -128.0
 wait_time = 5.243
 one_shot = true
 
+[node name="DeathTimer" type="Timer" parent="." unique_id=309800078]
+wait_time = 2.929
+one_shot = true
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="body_entered" from="AggroDetector" to="." method="_on_aggro_detector_body_entered"]
 [connection signal="body_exited" from="AggroDetector" to="." method="_on_aggro_detector_body_exited"]
@@ -110,3 +114,4 @@ one_shot = true
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
 [connection signal="body_shape_entered" from="HitBox" to="." method="_on_hit_box_body_shape_entered"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]

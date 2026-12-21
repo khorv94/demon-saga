@@ -36,6 +36,8 @@ var _state := State.SPAWNING
 @onready var attack_timer := $AttackTimer
 @onready var can_attack := 1
 
+@onready var death_timer = $DeathTimer
+@onready var is_dying := 0
 
 
 
@@ -50,7 +52,11 @@ func _process(_delta: float) -> void:
 	state_label.text = str(State.find_key(_state))
 	health_label.text = str(health)
 	get_new_animation()
-
+	if health <= 0:
+		destroy()
+	
+	
+		
 
 func _physics_process(delta: float) -> void:
 	if _state == State.SPAWNING:
@@ -62,6 +68,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0
 	if _state == State.RESET:
 		velocity.x = 0
+	if _state == State.DEAD:
+		velocity.x = 0
+		
+		
 
 
 	if is_on_wall():
@@ -75,9 +85,10 @@ func _physics_process(delta: float) -> void:
 
 
 func destroy() -> void:
-	_state = State.DEAD
-	velocity = Vector2.ZERO
+	queue_free()
 
+
+		
 
 func get_new_animation() -> void:
 	if _state == State.ROAMING:
@@ -126,3 +137,7 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 
 func _on_attack_timer_timeout() -> void:
 	can_attack = 1
+
+
+func _on_death_timer_timeout() -> void:
+	queue_free()

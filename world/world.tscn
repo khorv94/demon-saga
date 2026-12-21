@@ -2,6 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dyxjbritca5k7" path="res://assets/levels/tiles.png" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://b8f6jnawosihn" path="res://world/rope.gd" id="2_tcf2h"]
+[ext_resource type="Script" uid="uid://cspmen4nsp6jb" path="res://world/spawner.gd" id="3_4717r"]
+[ext_resource type="Script" uid="uid://brhhapnyb3tog" path="res://enemies/enemy.gd" id="4_ai45w"]
+[ext_resource type="PackedScene" uid="uid://bel5rpa8fgprf" path="res://enemies/enemy.tscn" id="4_h5o24"]
+[ext_resource type="Texture2D" uid="uid://cpw6b7ghrktlg" path="res://assets/characters/enemy/enemy_dead.png" id="5_4papg"]
+[ext_resource type="Texture2D" uid="uid://dyqg8w4me1jtv" path="res://assets/characters/enemy/enemy.png" id="6_fyhu2"]
+[ext_resource type="Texture2D" uid="uid://dk8vroeetdkaa" path="res://assets/characters/enemy/enemy_spawn.png" id="7_ov2xu"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_e2o6t"]
 tile_data = PackedInt32Array(0, 0, 10, 65536, 196608, 3, 131072, 196608, 3, 196608, 196608, 3, 65537, 0, 10, 131073, 196608, 3, 196609, 196608, 3, 131074, 0, 10, 196610, 196608, 3, 196611, 0, 10)
@@ -1311,6 +1317,57 @@ sources/0 = SubResource("TileSetAtlasSource_feb5d")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tnuju"]
 size = Vector2(20, 217)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vbro3"]
+size = Vector2(94, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dk2mj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_4papg")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_fyhu2")
+}],
+"loop": 1,
+"name": &"roam",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ov2xu")
+}],
+"loop": 1,
+"name": &"spawn",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mad0u"]
+size = Vector2(592, 179)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dk2mj"]
+size = Vector2(144, 125)
+
+[sub_resource type="PackedScene" id="PackedScene_ocfjn"]
+_bundled = {
+"conn_count": 7,
+"conns": PackedInt32Array(6, 0, 34, 33, 2, 0, 0, 7, 0, 36, 35, 2, 0, 0, 7, 0, 38, 37, 2, 0, 0, 9, 0, 34, 39, 2, 0, 0, 10, 0, 36, 40, 2, 0, 0, 10, 0, 42, 41, 2, 0, 0, 13, 0, 34, 43, 2, 0, 0),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("Enemy", "collision_layer", "collision_mask", "platform_floor_layers", "platform_wall_layers", "script", "CharacterBody2D", "CollisionShape2D", "position", "shape", "AnimatedSprite2D", "sprite_frames", "animation", "FloorDetectorLeft", "RayCast2D", "FloorDetectorRight", "StateLabel", "offset_left", "offset_top", "offset_right", "offset_bottom", "Label", "SpawnTimer", "wait_time", "one_shot", "autostart", "Timer", "AggroDetector", "Area2D", "AggroReset", "HitBox", "HealthLabel", "AttackTimer", "_on_spawn_timer_timeout", "timeout", "_on_aggro_detector_body_entered", "body_entered", "_on_aggro_detector_body_exited", "body_exited", "_on_aggro_reset_timeout", "_on_hit_box_body_entered", "_on_hit_box_body_shape_entered", "body_shape_entered", "_on_attack_timer_timeout"),
+"node_count": 14,
+"node_ids": PackedInt32Array(492021586, 439409786, 262950332, 1271083680, 1731150974, 458755961, 1813299415, 1065260005, 2104083703, 1384857435, 586128511, 977962684, 1907076254, 497096194),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 6, 0, -1, 5, 1, 0, 2, 1, 3, 2, 4, 3, 5, 4, 0, 0, 0, 7, 7, -1, 2, 8, 5, 9, 6, 0, 0, 0, 10, 10, -1, 2, 11, 7, 12, 8, 0, 0, 0, 14, 13, -1, 1, 8, 9, 0, 0, 0, 14, 15, -1, 1, 8, 10, 0, 0, 0, 21, 16, -1, 4, 17, 11, 18, 12, 19, 13, 20, 14, 0, 0, 0, 26, 22, -1, 3, 23, 15, 24, 16, 25, 16, 0, 0, 0, 28, 27, -1, 2, 1, 0, 2, 17, 0, 7, 0, 7, 7, -1, 2, 8, 18, 9, 19, 0, 0, 0, 26, 29, -1, 2, 23, 20, 24, 16, 0, 0, 0, 28, 30, -1, 2, 1, 0, 2, 17, 0, 10, 0, 7, 7, -1, 2, 8, 21, 9, 22, 0, 0, 0, 21, 31, -1, 4, 17, 23, 18, 24, 19, 25, 20, 26, 0, 0, 0, 26, 32, -1, 2, 23, 27, 24, 16, 0),
+"variants": [4, 33, 4294967041, 32, ExtResource("4_ai45w"), Vector2(1, 0.5), SubResource("RectangleShape2D_vbro3"), SubResource("SpriteFrames_dk2mj"), &"spawn", Vector2(-47, 1), Vector2(48, 1), -46.0, -75.0, 50.0, -52.0, 2.141, true, 2, Vector2(1, -38), SubResource("RectangleShape2D_mad0u"), 0.699, Vector2(1, -10.5), SubResource("RectangleShape2D_dk2mj"), -33.0, -151.0, 34.0, -128.0, 5.243],
+"version": 3
+}
+
 [node name="World" type="Node" unique_id=534162925]
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=258690868]
@@ -1336,7 +1393,21 @@ script = ExtResource("2_tcf2h")
 position = Vector2(872, 812.5)
 shape = SubResource("RectangleShape2D_tnuju")
 
+[node name="Spawner" type="Node2D" parent="." unique_id=2082998373]
+position = Vector2(864, 1023)
+script = ExtResource("3_4717r")
+enemy_scene = SubResource("PackedScene_ocfjn")
+
+[node name="SpawnTimer" type="Timer" parent="Spawner" unique_id=1146617160]
+wait_time = 5.013
+autostart = true
+
+[node name="Enemy" parent="." unique_id=492021586 instance=ExtResource("4_h5o24")]
+position = Vector2(890, 1024)
+
 [connection signal="area_entered" from="Rope" to="Rope" method="_on_area_entered"]
 [connection signal="area_shape_entered" from="Rope" to="Rope" method="_on_area_shape_entered"]
 [connection signal="body_entered" from="Rope" to="Rope" method="_on_body_entered"]
 [connection signal="body_exited" from="Rope" to="Rope" method="_on_body_exited"]
+[connection signal="timeout" from="Spawner/SpawnTimer" to="Rope" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Spawner/SpawnTimer" to="Spawner" method="_on_spawn_timer_timeout"]
