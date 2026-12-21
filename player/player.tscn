@@ -64,6 +64,7 @@ debug_color = Color(2.117753e-06, 0.82507765, 0.8463733, 0.41960785)
 [node name="Attack" type="Area2D" parent="." unique_id=573837129]
 collision_layer = 2
 collision_mask = 4
+monitoring = false
 
 [node name="Startup" type="Timer" parent="Attack" unique_id=922475769]
 process_callback = 0
