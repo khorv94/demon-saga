@@ -30,6 +30,10 @@ var _state := State.SPAWNING
 @onready var health := 100
 @onready var attack_power := 5
 @onready var crical_chance := .00
+@onready var exp_drop := 20
+@onready var combat_type := "enemy"
+@onready var armor_value := 10
+@onready var dead := 0
 
 @onready var health_label := $HealthLabel
 
@@ -37,7 +41,7 @@ var _state := State.SPAWNING
 @onready var can_attack := 1
 
 @onready var death_timer = $DeathTimer
-@onready var is_dying := 0
+
 
 
 

@@ -49,8 +49,14 @@ signal attacking()
 
 # Stats
 @onready var health := 100
-@onready var attack_power := 10
+@onready var attack_power := 110
 @onready var crical_chance := .02
+@onready var armor_value := 1
+@onready var experience := 0
+@onready var combat_type := "player"
+@onready var exp_drop := 0
+@onready var exp_label = $ExpLabel
+@onready var dead := 0
 
 @onready var enemy = null
 
@@ -69,6 +75,7 @@ func _process(_delta: float) -> void:
 	can_climb_string = str(can_climb)
 	climb_label.text = "Climb:" + can_climb_string
 	attack_label.text = str(is_attacking) + " " + str(ceil(attack_timer.time_left))
+	exp_label.text = str(experience)
 	
 	
 		
